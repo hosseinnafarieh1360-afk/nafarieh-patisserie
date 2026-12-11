@@ -63,6 +63,10 @@ a {
   padding: 5.5rem 0;
 }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 .section-alt {
   background-color: var(--bg-soft);
 }
@@ -421,18 +425,6 @@ a {
   border-color: var(--gold);
 }
 
-.service-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(200, 157, 84, 0.14);
-  color: var(--burgundy);
-  display: grid;
-  place-items: center;
-  font-size: 1.5rem;
-  margin-bottom: 1.2rem;
-}
-
 .service-card h3 {
   font-size: 1.18rem;
   margin-bottom: 0.65rem;
@@ -475,17 +467,26 @@ a {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
   gap: 1.75rem;
 }
 
 .portfolio-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
   background: #fff;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-soft);
   transition: var(--transition);
+}
+
+.portfolio-card.is-hidden {
+  display: none;
 }
 
 .portfolio-card:hover {
@@ -523,6 +524,9 @@ a {
 
 .portfolio-body {
   padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .portfolio-body h3 {
@@ -534,6 +538,10 @@ a {
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 1rem;
+}
+
+.portfolio-body .btn {
+  margin-top: auto;
 }
 
 /* Order & Delivery Info */
@@ -574,7 +582,7 @@ a {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 2.5rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-info-card,
@@ -586,6 +594,11 @@ a {
   box-shadow: var(--shadow-soft);
 }
 
+.contact-info-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .contact-item {
   display: flex;
   align-items: center;
@@ -594,6 +607,10 @@ a {
   border-radius: 12px;
   background: var(--bg-cream);
   margin-bottom: 1rem;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
 }
 
 .contact-item strong {
@@ -641,7 +658,7 @@ a {
 .footer {
   background: #140E0B;
   color: rgba(247, 242, 235, 0.72);
-  padding: 2.5rem 0;
+  padding: 2.5rem 0 5rem;
   text-align: center;
   border-top: 1px solid rgba(200, 157, 84, 0.2);
   font-size: 0.9rem;
@@ -712,6 +729,13 @@ a {
   .hero-stats {
     grid-template-columns: 1fr;
     gap: 0.9rem;
+  }
+
+  .whatsapp-float {
+    bottom: 0.9rem;
+    left: 0.9rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.84rem;
   }
 }
 
