@@ -373,9 +373,11 @@ section[id] {
 }
 
 .about-logo-showcase {
-  width: 120px;
-  height: 120px;
+  width: 136px;
+  height: 136px;
   border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
   margin: 0 auto 1.25rem;
   border: 2px solid var(--gold);
   box-shadow: var(--shadow-gold);
